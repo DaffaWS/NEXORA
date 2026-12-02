@@ -1,0 +1,10 @@
+{
+  "name": "nexora-ecosystem",
+  "version": "1.0.0",
+  "private": true,
+  "description": "NEXORA — Personal Digital Ecosystem (Hybrid Web OS & Dynamic Publishing Platform)",
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
+

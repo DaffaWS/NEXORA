@@ -1,0 +1,30 @@
+[build]
+  publish = "frontend"
+  functions = "netlify/functions"
+
+[functions]
+  node_bundler = "esbuild"
+
+# Kamuflase Rute Jaringan (Semantic Disguising)
+[[redirects]]
+  from = "/assets/render/gambaran-utama.dat"
+  to = "/.netlify/functions/gateway"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/assets/render/kanvas-status.dat"
+  to = "/.netlify/functions/health"
+  status = 200
+  force = true
+
+# Security Hardening Headers
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Strict-Transport-Security = "max-age=63072000; includeSubDomains; preload"
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+
